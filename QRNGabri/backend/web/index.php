@@ -8,6 +8,18 @@ date_default_timezone_set('UTC');
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-61LPJKFHKM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-61LPJKFHKM', {
+      page_title: 'QRNGabri — Quantum RNG Dashboard',
+      page_location: window.location.href
+    });
+  </script>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#060c18"/>
@@ -245,6 +257,51 @@ date_default_timezone_set('UTC');
 
 <!-- App logic -->
 <script src="app.js"></script>
+
+<!-- Engagement Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Track range application
+    var applyBtn = document.getElementById('applyRange');
+    if (applyBtn) {
+      applyBtn.addEventListener('click', function () {
+        var readingBits = (document.getElementById('readingBits') || {}).value || '1';
+        var qualityType = (document.getElementById('qualityBiasType') || {}).value || 'raw';
+        if (typeof gtag === 'function') {
+          gtag('event', 'qrng_apply_range', {
+            reading_bits: readingBits,
+            quality_type: qualityType
+          });
+        }
+      });
+    }
+
+    // Track scatter source toggle
+    var toggleButtons = document.querySelectorAll('[data-scatter-source]');
+    toggleButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var src = this.getAttribute('data-scatter-source');
+        if (typeof gtag === 'function') {
+          gtag('event', 'qrng_toggle_scatter', {
+            source_type: src
+          });
+        }
+      });
+    });
+
+    // Track outbound repository / docs click
+    var repoLink = document.querySelector('footer a[href*="github.com"]');
+    if (repoLink) {
+      repoLink.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'qrng_outbound_repo_click', {
+            destination_url: this.href
+          });
+        }
+      });
+    }
+  });
+</script>
 
 </body>
 </html>
